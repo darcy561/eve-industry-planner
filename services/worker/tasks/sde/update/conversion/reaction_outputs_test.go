@@ -6,7 +6,7 @@ import (
 )
 
 func TestReactionBlueprintMatching_mergesFormulaOntoProduct(t *testing.T) {
-	const formulaRow = `{"_key":46157,"activities":{"reaction":{"materials":[{"quantity":5,"typeID":4246}],"products":[{"quantity":160,"typeID":30306}],"skills":[{"level":3,"typeID":45746}],"time":10800}},"blueprintTypeID":46157,"maxProductionLimit":1000}`
+	const formulaRow = `{"_key":46157,"activities":{"reaction":{"materials":[{"quantity":5,"typeID":4246}],"products":[{"quantity":160,"typeID":30306}],"skills":[{"level":3,"typeID":45746}],"time":10800}},"maxProductionLimit":1000}`
 	const productType = `{"_key":30306,"groupID":429,"marketGroupID":2404,"name":{"en":"Methanofullerene"},"published":true,"volume":0.01}`
 	const formulaType = `{"_key":46157,"groupID":1889,"name":{"en":"Methanofullerene Reaction Formula"},"published":true,"volume":0.01}`
 

@@ -38,6 +38,10 @@ func runSDEConversionStage(mapResult *sdeMapBuildResult) (*sdeConversionResult, 
 	conversion.MergeReactionFormulaOntoProduct(combinedItemMap, conversion.BuildReactionProductByBlueprintTypeID(blueprintsData, typesData), typesData)
 	recipeList := conversion.GenerateRecipeListOutput(combinedItemMap)
 	searchIndex := conversion.GenerateSearchIndexOutput(recipeList)
+	if len(recipeList) == 0 || len(searchIndex) == 0 {
+		return nil, fmt.Errorf("SDE conversion produced %d recipes and %d search entries from %d blueprint rows",
+			len(recipeList), len(searchIndex), len(blueprintsData))
+	}
 	fullItemList := conversion.GenerateFullItemListOutput(combinedItemMap, marketGroupsData)
 	reprocessingObjects := conversion.GenerateReprocessingDataOutput(typeMaterialsData, combinedItemMap, marketGroupsData)
 	inventionModifiers, err := conversion.GenerateInventionModifiersOutput(typesData, dogmaAttributesData, typeDogmaData)

@@ -84,11 +84,10 @@ func BuildManufacturedProductByBlueprintTypeID(fullBlueprintMap map[string]inter
 		if !isPublishedBlueprintFormula(bp, typesData) {
 			continue
 		}
-		bpIDf, ok := bp["blueprintTypeID"].(float64)
+		bpID, ok := blueprintTypeID(bp)
 		if !ok {
 			continue
 		}
-		bpID := int(bpIDf)
 		activities, ok := bp["activities"].(map[string]interface{})
 		if !ok {
 			continue

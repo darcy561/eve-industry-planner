@@ -6,8 +6,8 @@ import (
 )
 
 func TestConvertBlueprintDataToTypeIDMap_tungstenCarbidePrefersPublishedFormula(t *testing.T) {
-	const testRow = `{"_key":45732,"activities":{"reaction":{"materials":[{"quantity":100,"typeID":16657},{"quantity":100,"typeID":16661}],"products":[{"quantity":20,"typeID":16672}],"skills":[{"level":1,"typeID":45746}],"time":360}},"blueprintTypeID":45732,"maxProductionLimit":1000000}`
-	const liveRow = `{"_key":46207,"activities":{"reaction":{"materials":[{"quantity":5,"typeID":4051},{"quantity":100,"typeID":16657},{"quantity":100,"typeID":16661}],"products":[{"quantity":10000,"typeID":16672}],"skills":[{"level":3,"typeID":45746}],"time":10800}},"blueprintTypeID":46207,"maxProductionLimit":1000}`
+	const testRow = `{"_key":45732,"activities":{"reaction":{"materials":[{"quantity":100,"typeID":16657},{"quantity":100,"typeID":16661}],"products":[{"quantity":20,"typeID":16672}],"skills":[{"level":1,"typeID":45746}],"time":360}},"maxProductionLimit":1000000}`
+	const liveRow = `{"_key":46207,"activities":{"reaction":{"materials":[{"quantity":5,"typeID":4051},{"quantity":100,"typeID":16657},{"quantity":100,"typeID":16661}],"products":[{"quantity":10000,"typeID":16672}],"skills":[{"level":3,"typeID":45746}],"time":10800}},"maxProductionLimit":1000}`
 
 	blueprints := map[string]interface{}{}
 	for _, raw := range []string{testRow, liveRow} {
@@ -38,7 +38,7 @@ func TestConvertBlueprintDataToTypeIDMap_tungstenCarbidePrefersPublishedFormula(
 	}
 	live := blueprints["46207"].(map[string]interface{})
 	wantQty := firstActivityProductQuantityMust(t, live)
-	bpID, _ := parseSDETypeID(matched["blueprintTypeID"])
+	bpID, _ := blueprintTypeID(matched)
 	if bpID != 46207 {
 		t.Fatalf("expected published formula 46207 for 16672, got %d", bpID)
 	}
@@ -61,7 +61,7 @@ func firstActivityProductQuantityMust(t *testing.T, bp map[string]interface{}) i
 }
 
 func TestConvertBlueprintDataToTypeIDMap_skipsUnpublishedBlueprint(t *testing.T) {
-	const testRow = `{"_key":45732,"activities":{"reaction":{"products":[{"quantity":20,"typeID":16672}]}},"blueprintTypeID":45732}`
+	const testRow = `{"_key":45732,"activities":{"reaction":{"products":[{"quantity":20,"typeID":16672}]}}}`
 	types := map[string]interface{}{
 		"45732": map[string]interface{}{"_key": float64(45732), "published": false},
 		"16672": map[string]interface{}{"_key": float64(16672), "published": true},

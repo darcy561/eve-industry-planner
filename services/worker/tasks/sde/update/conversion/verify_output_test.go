@@ -96,7 +96,7 @@ func recipeMatchesReferenceBlueprint(got *EVEType, ref map[string]interface{}) e
 	if got.JobType != wantJob {
 		return mismatch("jobType", got.JobType, wantJob)
 	}
-	wantBPID, ok := parseSDETypeID(ref["blueprintTypeID"])
+	wantBPID, ok := blueprintTypeID(ref)
 	if !ok {
 		return mismatch("blueprintTypeID", got.BlueprintTypeID, "missing in reference")
 	}

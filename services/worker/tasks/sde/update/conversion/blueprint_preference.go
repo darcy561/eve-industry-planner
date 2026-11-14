@@ -37,8 +37,8 @@ func preferBlueprintRow(existing, candidate map[string]interface{}, _ map[string
 		return candidateOK
 	}
 
-	existingID, _ := parseSDETypeID(existing["blueprintTypeID"])
-	candidateID, _ := parseSDETypeID(candidate["blueprintTypeID"])
+	existingID, _ := blueprintTypeID(existing)
+	candidateID, _ := blueprintTypeID(candidate)
 	return candidateID > existingID
 }
 

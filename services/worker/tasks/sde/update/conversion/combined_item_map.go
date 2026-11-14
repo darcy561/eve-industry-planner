@@ -136,7 +136,7 @@ func mergeBlueprintData(newItem *EVEType, blueprintData map[string]interface{}) 
 	if activities, ok := blueprintData["activities"].(map[string]interface{}); ok {
 		newItem.Activities = recipeActivitiesFromSDE(activities, blueprintData)
 	}
-	if blueprintTypeID, ok := parseSDETypeID(blueprintData["blueprintTypeID"]); ok {
+	if blueprintTypeID, ok := blueprintTypeID(blueprintData); ok {
 		newItem.BlueprintTypeID = blueprintTypeID
 	}
 	if maxProductionLimit, ok := parseSDETypeID(blueprintData["maxProductionLimit"]); ok {
@@ -168,8 +168,14 @@ func recipeActivitiesFromSDE(activities map[string]interface{}, blueprintRow map
 	return out
 }
 
+// blueprintTypeID returns the blueprint's own type ID, which keys its blueprints.jsonl row.
+func blueprintTypeID(blueprintRow map[string]interface{}) (int, bool) {
+	return parseSDETypeID(blueprintRow["_key"])
+}
+
+// blueprintTypeIDKey returns the blueprint's own type ID as a type-map key, or "" when it has none.
 func blueprintTypeIDKey(blueprintRow map[string]interface{}) string {
-	return formatSDETypeIDKey(blueprintRow["blueprintTypeID"])
+	return formatSDETypeIDKey(blueprintRow["_key"])
 }
 
 func inventionSourceFromSDEMap(m map[string]interface{}) InventionSource {

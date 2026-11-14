@@ -15,7 +15,7 @@ func BuildReactionProductByBlueprintTypeID(fullBlueprintMap map[string]interface
 		if !isPublishedBlueprintFormula(bp, typesData) {
 			continue
 		}
-		bpID, ok := parseSDETypeID(bp["blueprintTypeID"])
+		bpID, ok := blueprintTypeID(bp)
 		if !ok {
 			continue
 		}
@@ -88,7 +88,7 @@ func blueprintRowFromEVEType(item *EVEType) map[string]interface{} {
 		return nil
 	}
 	row := map[string]interface{}{
-		"blueprintTypeID": item.BlueprintTypeID,
+		"_key": item.BlueprintTypeID,
 	}
 	if item.Activities == nil {
 		return row
